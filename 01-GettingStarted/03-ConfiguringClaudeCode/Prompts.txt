@@ -1,0 +1,9 @@
+I added deny permissions to the settings.local.json file of the .claude folder. The
+.claude folder and settings.local.json file need to be created by you. the file
+allows you to configure settings for claude. You can also have a settings.json file
+which also allows you to configure settings.
+
+Any settings inside of the settings.local.json file override the same setting in the
+settings.json file. The settings.json file should be synced with github for team
+settings. Then the settings.local.json shouldn't be synced to github so that developers
+can customize their settings.
