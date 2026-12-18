@@ -1,0 +1,8 @@
+Prompt: "Please replace the starting page of this Next.js project with a page that says 'Hello World'
+centered in the middle of the screen. Many thanks"
+
+Reply: "I've replaced the starting page in app/page.tsx with a single 'Hello World' heading.
+Tailwind centres it both horizontally and vertically on the screen, and it uses the background
+and text colours your project already had, so dark mode still works.
+
+I haven't run the app to check it. To see it, run npm run dev and open http://localhost:3000."
