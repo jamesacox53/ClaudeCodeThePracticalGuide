@@ -1,0 +1,67 @@
+You want a specification document for a feature that you implement. So go to an AI chat bot,
+then type in what you want the feature to do and what technologies it uses. Ask the AI
+chat bot to generate a technical specification document from what you have written. This will
+be used by claude. You want to describe the core features and the tech stack.
+
+Prompt for AI chat bot: "I'm building a 'Note Taking' web app.
+
+In this app, uses will be able to create and manage notes. A 'note'
+is simply a piece of text, created via a rich text editor (TipTap).
+
+In detail, authenticated(!) users will be able to:
+- Create, view, update and delete notes
+- Share notes publicly (and also stop sharing)
+
+I'll build the app using Next.js with Bun & TypeScript. For styling,
+we'll use TailwindCSS.
+Authentication will be implemented using the better-auth library, the
+rich text editor will be implemented using the TipTap library.
+
+I'll provide basic rich text formatting:
+- Bold, Italic
+- 3 Heading Levels + Normal Text
+- Inline Code + Code Snippets
+- Bullet point lists
+- Horizontal separator lines
+
+The data will be stored as JSON in a SQLite database. I'll use Bun's
+built-in SQLite client with raw SQL statements.
+
+Do you need more information to create me a technical specification
+document which I can use as a foundation to then build this application?
+Many thanks"
+
+I pasted this prompt into Claude and then copied the result to the
+newly created SPEC.MD file. Then we ask claude code to improve this SPEC.MD
+file by using the following prompt:
+
+Prompt for Claude Code: "We're building an app described in @SPEC.MD
+
+Please format this file as proper markdown.
+
+Also update the file and update the part about the 'users' table and auth-
+related tables. We're using the better-auth library which expects a certain
+database structure.
+
+Here's the official better-auth database documentation article:
+<better-auth-database-docs>
+[pasted article markdown]
+</better-auth-database-docs>
+"
+
+@ is the official way of pointing Claude Code at a specific file. Of
+including a specific file into the context. You want to include relevant
+files but don't want to include irrelevant content, that will lead to
+worse results. If we know that a certain file will be relevant we want to
+include it.
+
+There were some problems with the result of the AI chat bot. The better-auth
+database expects a user table, not a users table. So we copied the official
+documentation from the better-auth website and included it in the prompt.
+On the official documentation website it has a button where you can copy
+the article as markdown. Copying articles and including the text is good
+context engineering.
+
+You can use XML tags to break up a prompt.
+
+Read the output and make any changes. Then you are good for the next step.
