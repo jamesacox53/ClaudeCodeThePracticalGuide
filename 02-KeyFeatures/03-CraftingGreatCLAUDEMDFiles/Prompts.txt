@@ -1,0 +1,33 @@
+CLAUDE.md is a very important file that you should create in any claude project
+you are working on. You're not limited to just 1 CLAUDE.md file. You're claude
+projects should have at least 1 CLAUDE.md file in the root project folder. This
+file and it's contents will automatically be loaded into every new session you
+create with Claude code. Also if you clear the context of a session this file
+will be loaded into the newly created context.
+
+What should be in that file? General rules and pieces of information you think
+are relevant to Claude code. For example the information that we are using Bun
+and that it should use Bun to execute the scripts of this project.
+
+It is a rather slim and simple file. It shouldn't be super large as it will
+pollute your context if you have a lot of information in there.
+
+You might want to add something like:
+"We're building the app described in @SPEC.MD. Read that file for general
+architectural tasks or to double-check the exact database structure, tech
+stack or application architecture." This will stop claude from constantly
+reading the file but to look at it if it needs to check something.
+
+Something else that you might want to add to the CLAUDE.md file is:
+"Keep your replies extremely concise and focus on conveying the key
+information. No unnecessary fluff, no long code snippets."
+
+Add these two things above the default "This file provides guidance to Claude Code
+(claude.ai/code) when working with code in this repository."
+
+You can have multiple CLAUDE.md files by putting them into subfolders. That
+CLAUDE.md file will only be loaded and read by claude when it works on files
+in that subfolder. The point of these CLAUDE.md files is some long-term
+memory that should be accessible across different sessions and about having
+those core instructions that will apply to essentially every prompt 
+the file 
