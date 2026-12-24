@@ -1,0 +1,7 @@
+Try to install the packages yourself as sometimes the AI will install old packages.
+
+Whenever you use claude code with a project that has never used claude code before you want to
+run the /init command. /init gets claude code to throughly analyze this code base, that also
+includes any dependencies installed. It looks in all the different code files and understands what
+each of them does and what the project does. It should detect the SPEC.MD file and then based on
+all the information it gathered it will create a CLAUDE.md file. That is a very important file.
