@@ -1,0 +1,24 @@
+The instructor switched to Plan mode and sent the prompt:
+"Let's start building the application described in @SPEC.MD.
+
+Start by setting up the core route structure. Only add a dummy message to each page. No actual
+page content yet.
+
+Just create all those different page.tsx files for the different application routes. Don't implement
+authentication yet."
+
+In the instructors experience having smaller focused tasks can lead to better results.
+
+For the vast majority of tasks you should start in Plan mode. Even if they seem simple. Plan mode is
+a mode where Claude Code will first gather some relevant information before starting work. It will ask
+you for clarification questions if more clarification is needed. It can help you turn average prompts
+into good prompts essentially. If you send a prompt to Claude in Plan mode it can't edit files yet.
+It doesn't have the permissions for that when using that mode. Instead it starts by exploring your
+project and then by creating a plan on how to tackle the task you gave it. It may also ask for further
+clarification depending on your prompt and the task you gave it. It also saves those plans locally,
+temporarily so that it always has access to them even in situations where your context window should
+clutter up and needs to be cleared. It would still be able to refer to that plan.
+
+It will tell you about the plan it made. It may give you some options, it may give you some questions.
+There should be an option to tell claude what to do so you can change the plan.
+
