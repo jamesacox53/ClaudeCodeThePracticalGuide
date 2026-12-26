@@ -1,0 +1,52 @@
+The next prompt we can give Claude is a more complex task: "Implement authentication and
+database access.
+
+Add a 'lib' folder with 'auth.ts' and 'db.ts' files. Export a db handle in the db.ts file and
+make sure WAL mode is used and all required database tables are created if they don't exist yet."
+
+SPEC.MD should be able to be found by Claude as it's referenced in CLAUDE.md which is always
+included. So Claude should automatically detect SPEC.MD.
+
+This prompt isn't ideal. Chances are high that Claude doesn't set up these files properly.
+It will have to follow certain rules when implementing authentication with the better-auth
+package. The same is true for implementing database access with help of Bun's built-in
+SQLite feature. There are official documentation articles about interacting with SQLite
+from inside Bun. We want Claude to follow the instructions from that article. There are
+also instruction for better-auth. Without providing more information here chances are
+that the AI gets something wrong.
+
+We have 2 options here:
+1.
+To explicitly provide all the context we know it needs.
+1a) So for example pasting the
+articles into the prompt. The new prompt would be:
+"Implement authentication and database access.
+
+Add a 'lib' folder with 'auth.ts' and 'db.ts' files. Export a db handle in the db.ts file and
+make sure WAL mode is used and all required database tables are created if they don't exist yet.
+
+Here's the official guide on using Bun SQLite:
+..."
+
+1b) Include links to the articles and tell Claude to access those webpages. Claude code can do
+that, it can visit websites. So the prompt could be something like:
+"Implement authentication and database access.
+
+Add a 'lib' folder with 'auth.ts' and 'db.ts' files. Export a db handle in the db.ts file and
+make sure WAL mode is used and all required database tables are created if they don't exist yet.
+
+Visit the official docs websites:
+https://bun.com/docs/runtime/sqlite
+..."
+
+c) We could also just tell it to use web search to find the relevant documentation for the
+things it needs to look up. Claude Code can do web search, it has that capability.
+"Implement authentication and database access.
+
+Add a 'lib' folder with 'auth.ts' and 'db.ts' files. Export a db handle in the db.ts file and
+make sure WAL mode is used and all required database tables are created if they don't exist yet.
+
+Use web search to find the relevant documentation for Bun SQLite and better-auth setup
+(with next.js and Bun SQLite)."
+
+2. There is another thing we can do in addition and that is using an MCP server.
